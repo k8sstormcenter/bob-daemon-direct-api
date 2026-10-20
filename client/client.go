@@ -171,6 +171,10 @@ func (c *Consumer) handle(ctx context.Context, batch *directv1.AlertBatch) error
 	if epoch != "" && batch.GetProducerEpoch() != epoch {
 		c.Stats.ProducerRestarts.Add(1)
 		c.cfg.Log("nodeagent-direct: producer restarted (epoch %s -> %s); alerts of the old epoch after seq %d are unobservable", epoch, batch.GetProducerEpoch(), seq)
+		// A new epoch numbers from 1 again: the old seq means nothing in it. Keeping
+		// it would save (new epoch, old seq), and a later resume would ask the
+		// server to skip the new epoch up to the old number.
+		seq = 0
 	}
 	if batch.GetGap() {
 		c.Stats.Gaps.Add(1)

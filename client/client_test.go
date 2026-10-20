@@ -259,3 +259,21 @@ func TestRunStopsOnCancel(t *testing.T) {
 		t.Fatal("Run did not return")
 	}
 }
+
+// A restarted producer can answer the first subscribe with an empty batch. The
+// cursor saved from it must not pair the new epoch with the old seq, or every
+// later resume skips the new epoch up to that number.
+func TestEpochChangeEmptyBatchResetsSeq(t *testing.T) {
+	f := &fakeServer{epoch: "e2", oldest: 1}
+	c := start(t, f)
+	cur := c.cfg.Cursor.(*MemoryCursor)
+	cur.Save(context.Background(), "node-a", "e1", 900)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	go c.Run(ctx)
+	waitFor(t, func() bool { ep, _ := c.Cursor(); return ep == "e2" })
+	ep, seq, _ := cur.Load(ctx, "node-a")
+	if ep != "e2" || seq != 0 {
+		t.Fatalf("cursor after empty batch of a new epoch: %s/%d, want e2/0", ep, seq)
+	}
+}
