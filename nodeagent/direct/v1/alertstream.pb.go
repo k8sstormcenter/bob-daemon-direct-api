@@ -784,7 +784,7 @@ const file_nodeagent_direct_v1_alertstream_proto_rawDesc = "" +
 	"\vAlertStream\x12U\n" +
 	"\tSubscribe\x12%.nodeagent.direct.v1.SubscribeRequest\x1a\x1f.nodeagent.direct.v1.AlertBatch0\x01\x12g\n" +
 	"\x11SubscribeProfiles\x12%.nodeagent.direct.v1.SubscribeRequest\x1a).nodeagent.direct.v1.ProfileSnapshotBatch0\x01\x12Q\n" +
-	"\fAckSnapshots\x12\x1f.nodeagent.direct.v1.AckRequest\x1a .nodeagent.direct.v1.AckResponseBMZKgithub.com/k8sstormcenter/nodeagent-direct-api/nodeagent/direct/v1;directv1b\x06proto3"
+	"\fAckSnapshots\x12\x1f.nodeagent.direct.v1.AckRequest\x1a .nodeagent.direct.v1.AckResponseBNZLgithub.com/k8sstormcenter/bob-daemon-direct-api/nodeagent/direct/v1;directv1b\x06proto3"
 
 var (
 	file_nodeagent_direct_v1_alertstream_proto_rawDescOnce sync.Once

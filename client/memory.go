@@ -4,7 +4,7 @@ import (
 	"context"
 	"sync"
 
-	directv1 "github.com/k8sstormcenter/nodeagent-direct-api/nodeagent/direct/v1"
+	directv1 "github.com/k8sstormcenter/bob-daemon-direct-api/nodeagent/direct/v1"
 )
 
 type StaticToken string
