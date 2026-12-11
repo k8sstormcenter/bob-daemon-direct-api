@@ -1,4 +1,4 @@
-module github.com/k8sstormcenter/nodeagent-direct-api
+module github.com/k8sstormcenter/bob-daemon-direct-api
 
 go 1.25.0
 

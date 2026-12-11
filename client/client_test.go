@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	directv1 "github.com/k8sstormcenter/nodeagent-direct-api/nodeagent/direct/v1"
+	directv1 "github.com/k8sstormcenter/bob-daemon-direct-api/nodeagent/direct/v1"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"
